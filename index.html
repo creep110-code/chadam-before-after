@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>차담 비포앤애프터</title>
+<meta name="description" content="차담 출장세차 세차 전·후 비교 촬영 및 브랜드 리포트">
+<meta name="theme-color" content="#0C0D0F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="차담 비포앤애프터">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --ground: #0C0D0F;
+    --card: #15171B;
+    --card2: #1E2127;
+    --line: rgba(255,255,255,.10);
+    --text: #F7F7F8;
+    --quiet: #A5AAB4;
+    --faint: #6D7380;
+    --gold: #D4AF63;
+    --gold-bg: rgba(212,175,99,.14);
+    --white: #FFFFFF;
+    --green: #34D399;
+    --green-bg: rgba(52,211,153,.14);
+    --red: #F87171;
+    --red-bg: rgba(248,113,113,.14);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(38px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Brand Header */
+  .brand-hero {
+    padding: 28px 6px 24px;
+    text-align: center;
+  }
+  .brand-mark {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .brand-title {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--white);
+  }
+  .brand-slogan {
+    margin: 0;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+
+  /* Main Menu (3 simple actions) */
+  .menu-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .menu-btn {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 22px;
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform .12s ease-out, border-color .15s;
+  }
+  .menu-btn.primary {
+    background: var(--white);
+    color: #0C0D0F;
+    border-color: var(--white);
+  }
+  .menu-btn.primary .menu-sub { color: #4A4F58; }
+  .menu-btn:active { transform: scale(.975); }
+  .menu-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3px; }
+  .menu-sub { font-size: 13px; color: var(--quiet); }
+  .menu-arrow { font-size: 22px; font-weight: 600; opacity: .7; }
+
+  .home-note {
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .back-btn:active { transform: scale(.96); }
+  .page-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Cards & Forms */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 12px;
+  }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 6px;
+  }
+  .input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0 14px;
+    outline: none;
+    margin-bottom: 14px;
+    appearance: none;
+  }
+  .input:focus { border-color: var(--gold); }
+  .btn {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    background: var(--card2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform .12s ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.white { background: var(--white); color: #0C0D0F; }
+  .btn.gold { background: var(--gold); color: #0C0D0F; }
+  .btn.danger { background: var(--red-bg); color: var(--red); }
+  .btn.sm { height: 40px; font-size: 13px; border-radius: 11px; }
+
+  /* Phase tabs (Before / After) */
+  .phase-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 5px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+  .phase-tab {
+    border: 0;
+    height: 42px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .phase-tab.active {
+    background: var(--white);
+    color: #0C0D0F;
+  }
+
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+    padding: 0 2px;
+  }
+  .progress-bar strong { color: var(--gold); }
+
+  /* Slot list */
+  .slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slot-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px;
+  }
+  .slot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .slot-title {
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .slot-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--card2);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--card2);
+    color: var(--faint);
+  }
+  .slot-badge.done { background: var(--green-bg); color: var(--green); }
+
+  .slot-guide {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+  }
+  .slot-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 13px;
+    background: var(--card2);
+    overflow: hidden;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-preview img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .guide-frame {
+    position: absolute;
+    inset: 12% 10%;
+    border: 1.5px dashed rgba(212,175,99,.55);
+    border-radius: 12px;
+    pointer-events: none;
+  }
+  .guide-label {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+    color: var(--quiet);
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(12,13,15,.65);
+  }
+  .overlay-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+  }
+  .overlay-ctrl input[type="range"] {
+    flex: 1;
+    accent-color: var(--gold);
+  }
+  .slot-actions {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+  }
+  .shoot-btn {
+    height: 46px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--white);
+    color: #0C0D0F;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform .12s ease-out;
+  }
+  .shoot-btn.retake { background: var(--gold); }
+  .shoot-btn:active { transform: scale(.97); }
+  .gal-btn {
+    height: 46px;
+    border-radius: 12px;
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 13px;
+    cursor: pointer;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .gal-btn:active { transform: scale(.97); }
+  .file-label {
+    height: 46px;
+    border-radius: 12px;
+    background: var(--white);
+    color: #0C0D0F;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 6px;
+  }
+  .file-label.retake {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .file-label input { display: none; }
+  .icon-btn {
+    border: 1px solid var(--line);
+    background: var(--card2);
+    color: var(--quiet);
+    height: 46px;
+    padding: 0 13px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .icon-btn.gold { background: var(--gold-bg); color: var(--gold); border-color: transparent; }
+
+  /* Compare Screen */
+  .mode-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .mode-pill {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--quiet);
+    height: 40px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mode-pill.active { background: var(--white); color: #0C0D0F; border-color: var(--white); }
+
+  .side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .cmp-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--card2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cmp-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cmp-tag {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(12,13,15,.78);
+    color: #fff;
+  }
+  .cmp-tag.after { color: var(--gold); }
+
+  /* Interactive Split Slider */
+  .slider-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card2);
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .slider-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .slider-before-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    width: 50%;
+  }
+  .slider-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--gold);
+    transform: translateX(-1px);
+    pointer-events: none;
+  }
+  .slider-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--white);
+    color: #0C0D0F;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.45);
+  }
+  .slider-range {
+    width: 100%;
+    margin-top: 8px;
+    accent-color: var(--gold);
+  }
+
+  /* Single view */
+  .single-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .single-stage .cmp-box { aspect-ratio: 4 / 3; }
+
+  .pill-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .pill-scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--quiet);
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .chip.active { background: var(--gold); color: #0C0D0F; border-color: var(--gold); }
+
+  /* Job list */
+  .job-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 15px 16px;
+    margin-bottom: 10px;
+  }
+  .job-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .job-model { font-size: 17px; font-weight: 800; }
+  .job-date { font-size: 12px; color: var(--gold); font-weight: 700; }
+  .job-meta { font-size: 12px; color: var(--quiet); margin-bottom: 12px; }
+  .job-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+  }
+
+  .empty {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 36px 18px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .generated-preview {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+  }
+  .action-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* Inline confirm modal */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 60;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .modal h4 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+  .modal p { margin: 0 0 16px; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+  .modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* App toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px);
+    background: rgba(12,13,15,.95);
+    border: 1px solid rgba(212,175,99,.55);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+    z-index: 70;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Live camera modal */
+  .cam-modal { position: fixed; inset: 0; z-index: 80; background: #000; display: none; }
+  .cam-modal.open { display: block; }
+  body.cam-open { overflow: hidden; }
+  .cam-stage { position: relative; width: 100%; height: 100dvh; overflow: hidden; background: #000; }
+  .cam-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; background: #000; display: block;
+  }
+  .cam-overlay-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; pointer-events: none; opacity: 0; display: none;
+  }
+  .cam-overlay-img.show { display: block; }
+  .cam-guide-frame {
+    position: absolute; inset: 17% 8% 27%;
+    border: 1.5px dashed rgba(212,175,99,.72);
+    border-radius: 16px; pointer-events: none; display: none;
+  }
+  .cam-guide-frame.show { display: block; }
+  .cam-shade { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 2; }
+  .cam-shade.top { top: 0; height: 150px; background: linear-gradient(180deg, rgba(0,0,0,.66), rgba(0,0,0,0)); }
+  .cam-shade.bottom { bottom: 0; height: 260px; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0)); }
+  .cam-top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 5;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 0;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .cam-pill {
+    height: 42px; padding: 0 15px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(12,13,15,.58);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #fff; font-family: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .cam-pill:active { transform: scale(.96); }
+  .cam-pill.ghost {
+    border-color: transparent; background: rgba(12,13,15,.5);
+    color: var(--gold); min-width: 58px; display: flex; align-items: center; justify-content: center;
+  }
+  .cam-title-wrap { flex: 1; min-width: 0; text-align: center; padding-top: 1px; }
+  .cam-phase { display: block; font-size: 10px; font-weight: 900; letter-spacing: .14em; color: var(--gold); margin-bottom: 3px; }
+  .cam-title {
+    font-size: 16px; font-weight: 800; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 6px rgba(0,0,0,.6);
+  }
+  .cam-toast {
+    position: absolute; top: calc(78px + env(safe-area-inset-top)); left: 50%;
+    transform: translate(-50%, -8px);
+    background: rgba(12,13,15,.88); border: 1px solid rgba(212,175,99,.55);
+    color: #fff; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 6;
+    max-width: 88%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cam-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .cam-error {
+    position: absolute; inset: 0; z-index: 4; display: none;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: 28px; background: rgba(12,13,15,.94);
+  }
+  .cam-modal.error .cam-error { display: flex; }
+  .cam-modal.error .cam-bottom { display: none; }
+  .cam-modal.error .cam-overlay-img,
+  .cam-modal.error .cam-guide-frame { display: none !important; }
+  .cam-error-icon { font-size: 42px; margin-bottom: 12px; }
+  .cam-error-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .cam-error-desc { font-size: 13px; color: var(--quiet); line-height: 1.65; max-width: 330px; margin-bottom: 20px; white-space: pre-line; }
+  .cam-error-btns { display: flex; gap: 8px; width: 100%; max-width: 330px; }
+  .cam-error-btns .btn { flex: 1; }
+  .cam-bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 0 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .cam-overlay-row {
+    display: none; align-items: center; gap: 10px;
+    background: rgba(12,13,15,.7); border: 1px solid rgba(212,175,99,.45);
+    border-radius: 999px; padding: 8px 14px; margin-bottom: 14px;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .cam-overlay-row.show { display: flex; }
+  .cam-overlay-label { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+  .cam-overlay-row input[type="range"] { flex: 1; accent-color: var(--gold); height: 28px; }
+  .cam-overlay-val { font-size: 12px; font-weight: 800; color: #fff; min-width: 40px; text-align: right; }
+  .cam-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .cam-side-btn {
+    justify-self: start; width: 58px; height: 58px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.18); background: rgba(12,13,15,.56);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: #fff; font-family: inherit; font-size: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    cursor: pointer;
+  }
+  #camFlipBtn { justify-self: end; }
+  .cam-side-btn span { font-size: 10px; font-weight: 700; color: var(--quiet); line-height: 1; }
+  .cam-side-btn:active { transform: scale(.94); }
+  .cam-side-btn:disabled { opacity: .35; }
+  .cam-shutter {
+    width: 86px; height: 86px; border-radius: 50%; border: 4px solid #fff;
+    background: transparent; padding: 6px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cam-shutter::after {
+    content: ""; width: 100%; height: 100%; border-radius: 50%; background: #fff;
+    transition: transform .1s ease-out, background .15s;
+  }
+  .cam-shutter:active::after { transform: scale(.86); }
+  .cam-shutter:disabled { opacity: .45; }
+  .cam-shutter:disabled::after { background: var(--quiet); }
+  .cam-hint { text-align: center; font-size: 12px; color: rgba(255,255,255,.78); margin-top: 12px; min-height: 17px; }
+  .cam-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 7; }
+  .cam-flash.go { animation: camFlash .4s ease-out; }
+  @keyframes camFlash { 0% { opacity: .95; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <div class="brand-hero">
+      <div class="brand-mark">CHADAM DETAILING</div>
+      <h1 class="brand-title">차담 비포앤애프터</h1>
+      <p class="brand-slogan">차에 마음을 담다 · 전후 비교 촬영 및 고객 리포트</p>
+    </div>
+    <div class="menu-stack">
+      <button type="button" class="menu-btn primary" data-nav="new">
+        <div>
+          <div class="menu-name">새 작업 시작</div>
+          <div class="menu-sub">차량 모델 입력 후 7개 위치 전/후 촬영</div>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button type="button" class="menu-btn" data-nav="history">
+        <div>
+          <div class="menu-name">작업 내역</div>
+          <div class="menu-sub" id="homeJobCount">저장된 작업 확인 및 날짜별 검색</div>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+      <button type="button" class="menu-btn" data-nav="compare-pick">
+        <div>
+          <div class="menu-name">전후 사진 비교</div>
+          <div class="menu-sub">좌우 · 슬라이더 · 개별 비교 및 브랜드 이미지 생성</div>
+        </div>
+        <span class="menu-arrow">›</span>
+      </button>
+    </div>
+    <button type="button" class="btn white" id="installBtn" style="display:none;margin-bottom:12px;">📲 홈 화면에 앱으로 설치</button>
+    <div class="home-note">
+      <b>촬영하기</b>를 누르면 앱 안에서 카메라가 바로 열려요. 세차 후 촬영 때는 <b>세차 전 사진이 반투명하게 겹쳐</b>져 같은 구도로 맞추고 찍을 수 있어요. 사진은 원본 화질 그대로 이 기기 내부(IndexedDB)에만 저장돼요.
+      <br><span style="color:var(--faint);">Chrome 메뉴 ⋮ → <b>홈 화면에 추가</b>를 누르면 앱처럼 전체 화면으로 열려요. 카메라가 안 열리면 <b>갤러리</b>에서 사진을 골라도 돼요(촬영 시간 자동 반영).</span>
+    </div>
+  </section>
+
+  <!-- NEW JOB -->
+  <section class="screen" id="screen-new">
+    <div class="topbar">
+      <button type="button" class="back-btn" data-nav="home">‹ 홈</button>
+      <h2 class="page-title">새 작업 시작</h2>
+    </div>
+    <div class="panel">
+      <label class="field-label" for="jobModelInput">차량 모델 / 식별명</label>
+      <input id="jobModelInput" class="input" type="text" placeholder="예: 포르쉐 마칸 S · 검정">
+      <label class="field-label" for="jobDateInput">작업 날짜 (첫 촬영 시간 자동 반영)</label>
+      <input id="jobDateInput" class="input" type="date">
+      <label class="field-label" for="jobTimeInput">작업 시간 (첫 촬영 시간 자동 반영)</label>
+      <input id="jobTimeInput" class="input" type="time">
+      <div style="font-size:12px;color:var(--quiet);margin:-6px 0 14px;line-height:1.45;">
+        사진을 찍거나 갤러리에서 불러오면 사진의 실제 촬영 시간(EXIF → 파일 수정 시간 순)을 읽어 작업 날짜·시간을 자동으로 맞춥니다.
+      </div>
+      <button type="button" class="btn white" id="createJobBtn">촬영 시작하기</button>
+    </div>
+  </section>
+
+  <!-- WORKSPACE (BEFORE / AFTER CAPTURE) -->
+  <section class="screen" id="screen-work">
+    <div class="topbar">
+      <button type="button" class="back-btn" data-nav="history">‹ 내역</button>
+      <h2 class="page-title" id="workTitle">작업</h2>
+    </div>
+
+    <div class="phase-tabs">
+      <button type="button" class="phase-tab active" data-phase="before">세차 전 (BEFORE)</button>
+      <button type="button" class="phase-tab" data-phase="after">세차 후 (AFTER)</button>
+    </div>
+
+    <div class="progress-bar">
+      <span id="workDateText"></span>
+      <span id="workProgress">완료 <strong>0/7</strong></span>
+    </div>
+
+    <div class="slot-list" id="slotList"></div>
+
+    <div style="margin-top:14px;">
+      <button type="button" class="btn gold" id="goCompareBtn">전후 사진 비교 · 브랜드 이미지 만들기</button>
+    </div>
+  </section>
+
+  <!-- JOB HISTORY -->
+  <section class="screen" id="screen-history">
+    <div class="topbar">
+      <button type="button" class="back-btn" data-nav="home">‹ 홈</button>
+      <h2 class="page-title" id="historyTitle">작업 내역</h2>
+    </div>
+    <input id="historyDateFilter" class="input" type="date" style="margin-bottom:8px;">
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" class="btn sm" id="clearDateFilter">전체 날짜 보기</button>
+      <button type="button" class="btn sm white" data-nav="new">+ 새 작업</button>
+    </div>
+    <div id="jobList"></div>
+  </section>
+
+  <!-- COMPARE SCREEN -->
+  <section class="screen" id="screen-compare">
+    <div class="topbar">
+      <button type="button" class="back-btn" id="compareBackBtn">‹ 작업</button>
+      <h2 class="page-title" id="compareTitle">전후 비교</h2>
+    </div>
+
+    <div class="pill-scroll" id="compareSlotChips"></div>
+
+    <div class="mode-pills">
+      <button type="button" class="mode-pill active" data-mode="side">좌우 비교</button>
+      <button type="button" class="mode-pill" data-mode="slider">슬라이더</button>
+      <button type="button" class="mode-pill" data-mode="single">개별 보기</button>
+    </div>
+
+    <div class="panel" id="compareStage"></div>
+
+    <div class="panel">
+      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">차담 브랜드 비교 이미지</div>
+      <div style="font-size:12px;color:var(--quiet);margin-bottom:12px;">
+        상단 차담 출장세차 로고 · 차량명 · BEFORE/AFTER · 하단 ‘차에 마음을 담다’ · 작업 날짜가 자동으로 들어간 고화질 PNG를 만듭니다. (원본 색감 유지)
+      </div>
+      <button type="button" class="btn gold" id="makeBrandImgBtn">브랜드 비교 이미지 생성</button>
+      <div id="brandImgOut"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Live camera modal -->
+<div class="cam-modal" id="camModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="cam-stage">
+    <video id="camVideo" class="cam-video" playsinline autoplay muted></video>
+    <img id="camOverlayImg" class="cam-overlay-img" alt="세차 전 사진 반투명 겹침">
+    <div class="cam-guide-frame" id="camGuideFrame"></div>
+    <div class="cam-shade top"></div>
+    <div class="cam-shade bottom"></div>
+
+    <div class="cam-top">
+      <button type="button" class="cam-pill" id="camCloseBtn" aria-label="카메라 닫기">✕ 닫기</button>
+      <div class="cam-title-wrap">
+        <div class="cam-phase" id="camPhaseBadge">BEFORE · 세차 전</div>
+        <div class="cam-title" id="camTitle">1. 차량 전면</div>
+      </div>
+      <div class="cam-pill ghost" id="camCountBadge">0/7</div>
+    </div>
+
+    <div class="cam-toast" id="camToast"></div>
+
+    <div class="cam-error" id="camError">
+      <div class="cam-error-icon">📷</div>
+      <div class="cam-error-title" id="camErrorTitle">카메라를 열 수 없어요</div>
+      <div class="cam-error-desc" id="camErrorDesc"></div>
+      <div class="cam-error-btns">
+        <button type="button" class="btn sm gold" id="camRetryBtn">다시 시도</button>
+        <button type="button" class="btn sm" id="camErrorGalleryBtn">갤러리에서 선택</button>
+      </div>
+    </div>
+
+    <div class="cam-bottom">
+      <div class="cam-overlay-row" id="camOverlayRow">
+        <span class="cam-overlay-label">전 사진 겹침</span>
+        <input type="range" id="camOpacityRange" min="0" max="100" step="1" value="45" aria-label="세차 전 사진 투명도">
+        <span class="cam-overlay-val" id="camOpacityVal">45%</span>
+      </div>
+      <div class="cam-controls">
+        <button type="button" class="cam-side-btn" id="camGalleryBtn" aria-label="갤러리에서 선택">🖼<span>갤러리</span></button>
+        <button type="button" class="cam-shutter" id="camShutterBtn" aria-label="촬영"></button>
+        <button type="button" class="cam-side-btn" id="camFlipBtn" aria-label="전면 후면 카메라 전환">↻<span>전환</span></button>
+      </div>
+      <div class="cam-hint" id="camHint"></div>
+    </div>
+    <div class="cam-flash" id="camFlash"></div>
+  </div>
+</div>
+<input type="file" id="camUploadInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" tabindex="-1">
+
+<!-- App toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Inline confirm modal -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal">
+    <h4 id="confirmTitle">삭제할까요?</h4>
+    <p id="confirmDesc">삭제한 사진이나 작업 기록은 복구되지 않습니다.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn sm" id="confirmCancel">취소</button>
+      <button type="button" class="btn sm danger" id="confirmOk">삭제</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const SLOTS = [
+    { id: "front",    label: "차량 전면",       guide: "범퍼·그릴·헤드램프가 중앙에 오도록 정면 촬영" },
+    { id: "left",     label: "운전석 측면",     guide: "차량 전체 길이와 휠이 다 보이게 수평 촬영" },
+    { id: "rear",     label: "차량 후면",       guide: "테일램프·트렁크·번호판 위치 수평 정면 촬영" },
+    { id: "right",    label: "조수석 측면",     guide: "차량 전체 길이와 휠이 다 보이게 수평 촬영" },
+    { id: "int_drv",  label: "실내 운전석",     guide: "시트·핸들·도어트림·매트가 함께 보이게 촬영" },
+    { id: "int_pas",  label: "실내 조수석",     guide: "대시보드·센터콘솔·시트·발밑 매트 촬영" },
+    { id: "detail",   label: "오염 심한 부위",  guide: "가장 오염이 심한 곳을 가까이서 기록" }
+  ];
+
+  // ---------------------------------------------------------------------------
+  // IndexedDB persistence (survives restarts & stores full-res photos cleanly)
+  // ---------------------------------------------------------------------------
+  const DB_NAME = "chadam_before_after_db";
+  const DB_VER = 1;
+  let dbPromise = null;
+
+  function openDB() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("jobs")) {
+          db.createObjectStore("jobs", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("photos")) {
+          db.createObjectStore("photos", { keyPath: "key" }); // `${jobId}:${phase}:${slotId}`
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+
+  async function dbPut(store, value) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).put(value);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function dbGet(store, key) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(store, "readonly");
+      const r = tx.objectStore(store).get(key);
+      r.onsuccess = () => res(r.result || null);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async function dbDel(store, key) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).delete(key);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  }
+  async function dbGetAll(store) {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(store, "readonly");
+      const r = tx.objectStore(store).getAll();
+      r.onsuccess = () => res(r.result || []);
+      r.onerror = () => rej(r.error);
+    });
+  }
+
+  function photoKey(jobId, phase, slotId) {
+    return `${jobId}:${phase}:${slotId}`;
+  }
+
+  // Keep sharp resolution while staying friendly to mobile WebView storage
+  function readImageAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(reader.error);
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("이미지를 읽지 못했어요."));
+        img.onload = () => {
+          const maxEdge = 1800;
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (Math.max(w, h) > maxEdge) {
+            const scale = maxEdge / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.90));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function nowTimeStr() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function formatDateParts(d) {
+    return {
+      date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+      time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+      ts: d.getTime()
+    };
+  }
+
+  // Minimal offline JPEG EXIF DateTimeOriginal / DateTime parser
+  function readExifDate(buffer) {
+    try {
+      const view = new DataView(buffer);
+      if (view.byteLength < 4 || view.getUint16(0, false) !== 0xFFD8) return null;
+      let offset = 2;
+      while (offset + 4 <= view.byteLength) {
+        const marker = view.getUint16(offset, false);
+        offset += 2;
+        if (marker === 0xFFE1) { // APP1
+          const segLen = view.getUint16(offset, false);
+          if (offset + 8 > view.byteLength) return null;
+          // "Exif\0\0"
+          if (view.getUint32(offset + 2, false) !== 0x45786966 || view.getUint16(offset + 6, false) !== 0x0000) {
+            offset += segLen;
+            continue;
+          }
+          const tiffStart = offset + 8;
+          const endian = view.getUint16(tiffStart, false);
+          const le = endian === 0x4949;
+          const ifdOffset = view.getUint32(tiffStart + 4, le);
+
+          const readAscii = (valOffset, count) => {
+            if (valOffset + count > view.byteLength) return null;
+            let s = "";
+            for (let i = 0; i < count; i++) {
+              const ch = view.getUint8(valOffset + i);
+              if (ch === 0) break;
+              s += String.fromCharCode(ch);
+            }
+            return s;
+          };
+
+          const parseIfd = (dirOff) => {
+            if (dirOff + 2 > view.byteLength) return {};
+            const n = view.getUint16(dirOff, le);
+            const out = {};
+            for (let i = 0; i < n; i++) {
+              const entry = dirOff + 2 + i * 12;
+              if (entry + 12 > view.byteLength) break;
+              const tag = view.getUint16(entry, le);
+              const count = view.getUint32(entry + 4, le);
+              const val = view.getUint32(entry + 8, le);
+              if (tag === 0x8769) out.exifIfd = tiffStart + val;
+              if ((tag === 0x9003 || tag === 0x9004 || tag === 0x0132) && count >= 19) {
+                const str = readAscii(tiffStart + val, count);
+                if (str) out[tag] = str;
+              }
+            }
+            return out;
+          };
+
+          const ifd0 = parseIfd(tiffStart + ifdOffset);
+          const exif = ifd0.exifIfd ? parseIfd(ifd0.exifIfd) : {};
+          const raw = exif[0x9003] || exif[0x9004] || ifd0[0x0132];
+          if (raw) {
+            const m = raw.match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})/);
+            if (m) {
+              const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+              if (!Number.isNaN(d.getTime())) return formatDateParts(d);
+            }
+          }
+          return null;
+        }
+        if ((marker & 0xFF00) !== 0xFF00 || marker === 0xFFDA) break;
+        const len = view.getUint16(offset, false);
+        offset += len;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function extractCaptureTime(file) {
+    return new Promise(resolve => {
+      const slice = file.slice(0, 128 * 1024);
+      const fr = new FileReader();
+      fr.onload = () => {
+        const exif = readExifDate(fr.result);
+        if (exif) return resolve({ ...exif, source: "exif" });
+        if (file.lastModified && file.lastModified > 946684800000) {
+          return resolve({ ...formatDateParts(new Date(file.lastModified)), source: "file" });
+        }
+        return resolve({ ...formatDateParts(new Date()), source: "now" });
+      };
+      fr.onerror = () => {
+        if (file.lastModified && file.lastModified > 946684800000) {
+          return resolve({ ...formatDateParts(new Date(file.lastModified)), source: "file" });
+        }
+        return resolve({ ...formatDateParts(new Date()), source: "now" });
+      };
+      fr.readAsArrayBuffer(slice);
+    });
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const da = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${da}`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // State & Confirm Modal
+  // ---------------------------------------------------------------------------
+  const state = {
+    jobs: [],
+    currentJobId: null,
+    phase: "before",
+    compareSlot: "front",
+    compareMode: "side",
+    comparePickerMode: false,
+    sliderPct: 50,
+    overlays: {}, // slotId -> opacity %
+    lastBrandBlobUrl: null,
+    confirmCb: null
+  };
+
+  function askConfirm(title, desc, cb, opts) {
+    opts = opts || {};
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmDesc").textContent = desc;
+    const okBtn = document.getElementById("confirmOk");
+    const cancelBtn = document.getElementById("confirmCancel");
+    okBtn.textContent = opts.okLabel || "삭제";
+    okBtn.classList.toggle("danger", !opts.okLabel);
+    cancelBtn.style.display = opts.hideCancel ? "none" : "";
+    document.querySelector(".modal-btns").style.gridTemplateColumns = opts.hideCancel ? "1fr" : "1fr 1fr";
+    state.confirmCb = cb;
+    document.getElementById("confirmModal").classList.add("open");
+  }
+  document.getElementById("confirmCancel").addEventListener("click", () => {
+    document.getElementById("confirmModal").classList.remove("open");
+    state.confirmCb = null;
+  });
+  document.getElementById("confirmOk").addEventListener("click", async () => {
+    document.getElementById("confirmModal").classList.remove("open");
+    if (state.confirmCb) { const fn = state.confirmCb; state.confirmCb = null; await fn(); }
+  });
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  async function refreshJobs() {
+    const all = await dbGetAll("jobs");
+    all.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+    state.jobs = all;
+    const cnt = all.length;
+    document.getElementById("homeJobCount").textContent = cnt
+      ? `총 ${cnt}건의 작업이 저장돼 있어요`
+      : "저장된 작업 확인 및 날짜별 검색";
+  }
+
+  function currentJob() {
+    return state.jobs.find(j => j.id === state.currentJobId) || null;
+  }
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  let appToastTimer = null;
+  function showToast(text) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(appToastTimer);
+    appToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Shared saver for live-camera shots and gallery picks
+  async function savePhotoRecord(slotId, phase, dataUrl, cap) {
+    const job = currentJob();
+    if (!job) return false;
+    const capturedLabel = `${cap.date} ${cap.time}`;
+    await dbPut("photos", {
+      key: photoKey(job.id, phase, slotId),
+      dataUrl,
+      ts: cap.ts,
+      capturedDate: cap.date,
+      capturedTime: cap.time,
+      capturedLabel,
+      source: cap.source || "gallery"
+    });
+    if (phase === "before") {
+      job.beforeDone = job.beforeDone || {};
+      job.beforeDone[slotId] = true;
+    } else {
+      job.afterDone = job.afterDone || {};
+      job.afterDone[slotId] = true;
+    }
+    // Auto-fill job date & time from actual capture timestamp (earliest photo wins, first photo always syncs)
+    if (!job.timeAutoSynced || !job.firstCaptureTs || cap.ts < job.firstCaptureTs) {
+      job.date = cap.date;
+      job.time = cap.time;
+      job.firstCaptureTs = cap.ts;
+      job.timeAutoSynced = true;
+    }
+    await dbPut("jobs", job);
+    return true;
+  }
+
+  // Next slot in the same phase that still has no photo (wraps around once)
+  function nextUnfilledSlot(job, phase, afterSlotId) {
+    const done = (phase === "before" ? job.beforeDone : job.afterDone) || {};
+    const start = SLOTS.findIndex(s => s.id === afterSlotId);
+    for (let k = 1; k <= SLOTS.length; k++) {
+      const s = SLOTS[(start + k) % SLOTS.length];
+      if (!done[s.id]) return s.id;
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navigation
+  // ---------------------------------------------------------------------------
+  document.body.addEventListener("click", async e => {
+    const nav = e.target.closest("[data-nav]");
+    if (!nav) return;
+    const dest = nav.dataset.nav;
+    if (dest === "home") {
+      await refreshJobs();
+      showScreen("screen-home");
+    } else if (dest === "new") {
+      document.getElementById("jobModelInput").value = "";
+      document.getElementById("jobDateInput").value = todayStr();
+      document.getElementById("jobTimeInput").value = nowTimeStr();
+      showScreen("screen-new");
+    } else if (dest === "history") {
+      state.comparePickerMode = false;
+      document.getElementById("historyTitle").textContent = "작업 내역";
+      await renderHistory();
+      showScreen("screen-history");
+    } else if (dest === "compare-pick") {
+      await refreshJobs();
+      if (state.jobs.length === 1) {
+        state.currentJobId = state.jobs[0].id;
+        await openCompare();
+      } else {
+        state.comparePickerMode = true;
+        document.getElementById("historyTitle").textContent = "비교할 작업 선택";
+        await renderHistory();
+        showScreen("screen-history");
+      }
+    }
+  });
+
+  // Create new job
+  document.getElementById("createJobBtn").addEventListener("click", async () => {
+    const model = document.getElementById("jobModelInput").value.trim();
+    const date = document.getElementById("jobDateInput").value || todayStr();
+    const time = document.getElementById("jobTimeInput").value || nowTimeStr();
+    if (!model) {
+      document.getElementById("jobModelInput").focus();
+      return;
+    }
+    const job = {
+      id: "job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      model,
+      date,
+      time,
+      timeAutoSynced: false,
+      createdAt: Date.now(),
+      beforeDone: {},
+      afterDone: {}
+    };
+    await dbPut("jobs", job);
+    await refreshJobs();
+    state.currentJobId = job.id;
+    state.phase = "before";
+    await renderWork();
+    showScreen("screen-work");
+  });
+
+  // ---------------------------------------------------------------------------
+  // History List
+  // ---------------------------------------------------------------------------
+  async function renderHistory() {
+    await refreshJobs();
+    const filterDate = document.getElementById("historyDateFilter").value;
+    const list = filterDate ? state.jobs.filter(j => j.date === filterDate) : state.jobs;
+    const box = document.getElementById("jobList");
+    if (!list.length) {
+      box.innerHTML = `<div class="empty">저장된 작업이 아직 없어요.<br><b>새 작업 시작</b>을 눌러 첫 차량을 기록해 보세요.</div>`;
+      return;
+    }
+    box.innerHTML = list.map(j => {
+      const bCnt = Object.keys(j.beforeDone || {}).length;
+      const aCnt = Object.keys(j.afterDone || {}).length;
+      return `
+        <div class="job-card">
+          <div class="job-top">
+            <div class="job-model">${esc(j.model)}</div>
+            <div class="job-date">${esc(j.date)}${j.time ? " " + esc(j.time) : ""}</div>
+          </div>
+          <div class="job-meta">세차 전 ${bCnt}/7장 · 세차 후 ${aCnt}/7장</div>
+          <div class="job-actions">
+            <button type="button" class="btn sm white" data-open-job="${j.id}">촬영 계속</button>
+            <button type="button" class="btn sm gold" data-cmp-job="${j.id}">전후 비교</button>
+            <button type="button" class="btn sm danger" data-del-job="${j.id}">삭제</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("historyDateFilter").addEventListener("change", renderHistory);
+  document.getElementById("clearDateFilter").addEventListener("click", () => {
+    document.getElementById("historyDateFilter").value = "";
+    renderHistory();
+  });
+
+  document.getElementById("jobList").addEventListener("click", async e => {
+    const openBtn = e.target.closest("[data-open-job]");
+    const cmpBtn = e.target.closest("[data-cmp-job]");
+    const delBtn = e.target.closest("[data-del-job]");
+    if (openBtn) {
+      state.currentJobId = openBtn.dataset.openJob;
+      state.phase = "before";
+      await renderWork();
+      showScreen("screen-work");
+    } else if (cmpBtn) {
+      state.currentJobId = cmpBtn.dataset.cmpJob;
+      await openCompare();
+    } else if (delBtn) {
+      const id = delBtn.dataset.delJob;
+      askConfirm("작업을 삭제할까요?", "이 작업의 세차 전·후 사진이 모두 삭제됩니다.", async () => {
+        for (const s of SLOTS) {
+          await dbDel("photos", photoKey(id, "before", s.id));
+          await dbDel("photos", photoKey(id, "after", s.id));
+        }
+        await dbDel("jobs", id);
+        await renderHistory();
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Workspace (Before / After capture + Before overlay guide)
+  // ---------------------------------------------------------------------------
+  document.querySelectorAll(".phase-tab").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      state.phase = btn.dataset.phase;
+      await renderWork();
+    });
+  });
+
+  let workRenderSeq = 0;
+  async function renderWork() {
+    const job = currentJob();
+    if (!job) return;
+    const seq = ++workRenderSeq;
+    const phase = state.phase;
+    document.getElementById("workTitle").textContent = job.model;
+    document.getElementById("workDateText").textContent = `작업일시 ${job.date}${job.time ? " " + job.time : ""}`;
+    document.querySelectorAll(".phase-tab").forEach(b => {
+      b.classList.toggle("active", b.dataset.phase === phase);
+    });
+
+    const doneMap = phase === "before" ? (job.beforeDone || {}) : (job.afterDone || {});
+    const doneCnt = Object.keys(doneMap).length;
+    document.getElementById("workProgress").innerHTML = `완료 <strong>${doneCnt}/${SLOTS.length}</strong>`;
+
+    const parts = [];
+    for (let i = 0; i < SLOTS.length; i++) {
+      const s = SLOTS[i];
+      const curRec = await dbGet("photos", photoKey(job.id, phase, s.id));
+      const beforeRec = phase === "after" ? await dbGet("photos", photoKey(job.id, "before", s.id)) : null;
+      const op = state.overlays[s.id] !== undefined ? state.overlays[s.id] : 45;
+
+      let previewHtml = `<div class="guide-frame"></div>`;
+      if (phase === "after" && beforeRec && curRec) {
+        previewHtml += `<img src="${curRec.dataUrl}" alt="">`;
+        previewHtml += `<img class="ov-img" data-ov-slot="${s.id}" src="${beforeRec.dataUrl}" style="opacity:${op / 100};pointer-events:none;" alt="">`;
+      } else if (curRec) {
+        previewHtml += `<img src="${curRec.dataUrl}" alt="">`;
+      } else if (phase === "after" && beforeRec) {
+        previewHtml += `<img src="${beforeRec.dataUrl}" style="opacity:${op / 100};" alt="">`;
+        previewHtml += `<div class="guide-label">세차 전 구도 참고 · 촬영하기를 누르면 카메라에 반투명으로 겹쳐져요</div>`;
+      } else {
+        previewHtml += `<div class="guide-label">${esc(s.label)} 구도를 맞춰 촬영</div>`;
+      }
+
+      const overlayCtrl = (phase === "after" && beforeRec)
+        ? `<div class="overlay-ctrl">
+             <span>전 사진 투명도</span>
+             <input type="range" min="0" max="100" value="${op}" data-ov-range="${s.id}">
+             <span data-ov-val="${s.id}">${op}%</span>
+           </div>`
+        : "";
+
+      parts.push(`
+        <div class="slot-card">
+          <div class="slot-head">
+            <div class="slot-title"><span class="slot-num">${i + 1}</span>${esc(s.label)}</div>
+            <span class="slot-badge ${curRec ? "done" : ""}">${curRec ? "촬영 완료" : "대기"}</span>
+          </div>
+          <div class="slot-guide">${esc(s.guide)}${curRec && curRec.capturedLabel ? ` · <span style="color:var(--gold);">${esc(curRec.capturedLabel)}</span>` : ""}</div>
+          <div class="slot-preview">${previewHtml}</div>
+          ${overlayCtrl}
+          <div class="slot-actions">
+            <button type="button" class="shoot-btn ${curRec ? "retake" : ""}" data-shoot="${s.id}">${curRec ? "↻ 다시 촬영" : "📷 촬영하기"}</button>
+            <label class="gal-btn" for="gal_${s.id}">🖼 갤러리</label>
+            <input id="gal_${s.id}" type="file" accept="image/*" data-capture="${s.id}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+            ${curRec ? `<button type="button" class="icon-btn" data-del-photo="${s.id}">삭제</button>` : ""}
+          </div>
+        </div>
+      `);
+    }
+    if (seq !== workRenderSeq) return;
+    document.getElementById("slotList").innerHTML = parts.join("");
+  }
+
+  document.getElementById("slotList").addEventListener("input", e => {
+    const rng = e.target.closest("[data-ov-range]");
+    if (!rng) return;
+    const slotId = rng.dataset.ovRange;
+    const val = Number(rng.value);
+    state.overlays[slotId] = val;
+    const lbl = document.querySelector(`[data-ov-val="${slotId}"]`);
+    if (lbl) lbl.textContent = `${val}%`;
+    const card = rng.closest(".slot-card");
+    if (card) {
+      const imgs = card.querySelectorAll(".slot-preview img");
+      if (imgs.length === 2) imgs[1].style.opacity = String(val / 100);
+      else if (imgs.length === 1 && state.phase === "after") imgs[0].style.opacity = String(val / 100);
+    }
+  });
+
+  document.getElementById("slotList").addEventListener("change", async e => {
+    const inp = e.target.closest("[data-capture]");
+    if (!inp || !inp.files || !inp.files[0]) return;
+    const slotId = inp.dataset.capture;
+    const job = currentJob();
+    if (!job) return;
+    try {
+      const file = inp.files[0];
+      const [dataUrl, cap] = await Promise.all([
+        readImageAsDataUrl(file),
+        extractCaptureTime(file)
+      ]);
+      const ok = await savePhotoRecord(slotId, state.phase, dataUrl, cap);
+      if (!ok) throw new Error("save_failed");
+      inp.value = "";
+      await renderWork();
+      showToast("갤러리 사진을 저장했어요");
+    } catch (err) {
+      askConfirm("사진 저장 실패", "사진을 읽거나 저장하지 못했어요. 다시 시도해 주세요.", async () => {}, { okLabel: "확인", hideCancel: true });
+    }
+  });
+
+  document.getElementById("slotList").addEventListener("click", async e => {
+    const shootBtn = e.target.closest("[data-shoot]");
+    if (shootBtn) {
+      openCamera(shootBtn.dataset.shoot);
+      return;
+    }
+    const delBtn = e.target.closest("[data-del-photo]");
+    if (!delBtn) return;
+    const slotId = delBtn.dataset.delPhoto;
+    const job = currentJob();
+    if (!job) return;
+    askConfirm("이 사진을 삭제할까요?", "선택한 위치의 사진만 삭제됩니다.", async () => {
+      await dbDel("photos", photoKey(job.id, state.phase, slotId));
+      if (state.phase === "before" && job.beforeDone) delete job.beforeDone[slotId];
+      if (state.phase === "after" && job.afterDone) delete job.afterDone[slotId];
+      await dbPut("jobs", job);
+      await renderWork();
+    });
+  });
+
+  document.getElementById("goCompareBtn").addEventListener("click", openCompare);
+
+  // ---------------------------------------------------------------------------
+  // Compare Screen (Side-by-side / Interactive Slider / Single + Brand PNG)
+  // ---------------------------------------------------------------------------
+  document.getElementById("compareBackBtn").addEventListener("click", async () => {
+    await renderWork();
+    showScreen("screen-work");
+  });
+
+  async function openCompare() {
+    const job = currentJob();
+    if (!job) return;
+    // pick first slot that has at least one photo
+    for (const s of SLOTS) {
+      if ((job.beforeDone && job.beforeDone[s.id]) || (job.afterDone && job.afterDone[s.id])) {
+        state.compareSlot = s.id;
+        break;
+      }
+    }
+    document.getElementById("brandImgOut").innerHTML = "";
+    await renderCompare();
+    showScreen("screen-compare");
+  }
+
+  async function renderCompare() {
+    const job = currentJob();
+    if (!job) return;
+    document.getElementById("compareTitle").textContent = `${job.model} 비교`;
+
+    document.getElementById("compareSlotChips").innerHTML = SLOTS.map(s => {
+      const hasBoth = job.beforeDone?.[s.id] && job.afterDone?.[s.id];
+      return `<button type="button" class="chip ${s.id === state.compareSlot ? "active" : ""}" data-cslot="${s.id}">${s.label}${hasBoth ? " ✓" : ""}</button>`;
+    }).join("");
+
+    document.querySelectorAll(".mode-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.mode === state.compareMode);
+    });
+
+    const bRec = await dbGet("photos", photoKey(job.id, "before", state.compareSlot));
+    const aRec = await dbGet("photos", photoKey(job.id, "after", state.compareSlot));
+    const stage = document.getElementById("compareStage");
+
+    if (!bRec && !aRec) {
+      stage.innerHTML = `<div class="empty" style="border:0;padding:24px 8px;">이 위치에 촬영된 사진이 없어요.<br>촬영 화면에서 세차 전·후 사진을 먼저 추가해 주세요.</div>`;
+      return;
+    }
+
+    if (state.compareMode === "side") {
+      stage.innerHTML = `
+        <div class="side-by-side">
+          <div class="cmp-box">${bRec ? `<img src="${bRec.dataUrl}" alt="세차 전">` : ""}<span class="cmp-tag">BEFORE</span></div>
+          <div class="cmp-box">${aRec ? `<img src="${aRec.dataUrl}" alt="세차 후">` : ""}<span class="cmp-tag after">AFTER</span></div>
+        </div>
+      `;
+    } else if (state.compareMode === "slider") {
+      if (!bRec || !aRec) {
+        stage.innerHTML = `<div class="empty" style="border:0;padding:24px 8px;">슬라이더 비교는 세차 전과 세차 후 사진이 <b>모두</b> 있어야 해요.</div>`;
+        return;
+      }
+      stage.innerHTML = `
+        <div class="slider-stage" id="sliderStage">
+          <img src="${aRec.dataUrl}" alt="세차 후">
+          <div class="slider-before-wrap" id="sliderBeforeWrap" style="width:${state.sliderPct}%;">
+            <img src="${bRec.dataUrl}" alt="세차 전" style="width:100%;max-width:none;" id="sliderBeforeImg">
+          </div>
+          <div class="slider-handle" id="sliderHandle" style="left:${state.sliderPct}%;">
+            <div class="slider-knob">⇄</div>
+          </div>
+          <span class="cmp-tag">BEFORE</span>
+          <span class="cmp-tag after" style="left:auto;right:8px;">AFTER</span>
+        </div>
+        <input type="range" min="0" max="100" value="${state.sliderPct}" class="slider-range" id="sliderRange">
+      `;
+      const stg = document.getElementById("sliderStage");
+      const bImg = document.getElementById("sliderBeforeImg");
+      const syncW = () => { if (stg && bImg) bImg.style.width = stg.clientWidth + "px"; };
+      syncW();
+      setTimeout(syncW, 80);
+
+      const applyPct = pct => {
+        state.sliderPct = Math.max(0, Math.min(100, pct));
+        document.getElementById("sliderBeforeWrap").style.width = state.sliderPct + "%";
+        document.getElementById("sliderHandle").style.left = state.sliderPct + "%";
+        document.getElementById("sliderRange").value = String(state.sliderPct);
+      };
+      document.getElementById("sliderRange").addEventListener("input", e => applyPct(Number(e.target.value)));
+      let dragging = false;
+      const moveFromEvent = ev => {
+        const rect = stg.getBoundingClientRect();
+        const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        applyPct((x / rect.width) * 100);
+      };
+      stg.addEventListener("pointerdown", ev => { dragging = true; moveFromEvent(ev); });
+      window.addEventListener("pointermove", ev => { if (dragging) moveFromEvent(ev); });
+      window.addEventListener("pointerup", () => { dragging = false; });
+    } else {
+      stage.innerHTML = `
+        <div class="single-stage">
+          ${bRec ? `<div class="cmp-box"><img src="${bRec.dataUrl}" alt="세차 전"><span class="cmp-tag">BEFORE</span></div>` : ""}
+          ${aRec ? `<div class="cmp-box"><img src="${aRec.dataUrl}" alt="세차 후"><span class="cmp-tag after">AFTER</span></div>` : ""}
+        </div>
+      `;
+    }
+  }
+
+  document.getElementById("compareSlotChips").addEventListener("click", async e => {
+    const ch = e.target.closest("[data-cslot]");
+    if (!ch) return;
+    state.compareSlot = ch.dataset.cslot;
+    document.getElementById("brandImgOut").innerHTML = "";
+    await renderCompare();
+  });
+  document.querySelectorAll(".mode-pill").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      state.compareMode = btn.dataset.mode;
+      await renderCompare();
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Branded Before/After PNG Generator (Zero artificial color grading)
+  // ---------------------------------------------------------------------------
+  function loadImg(src) {
+    return new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = rej;
+      i.src = src;
+    });
+  }
+
+  function drawCover(ctx, img, x, y, w, h) {
+    const ir = img.naturalWidth / img.naturalHeight;
+    const br = w / h;
+    let sx, sy, sw, sh;
+    if (ir > br) {
+      sh = img.naturalHeight;
+      sw = sh * br;
+      sx = (img.naturalWidth - sw) / 2;
+      sy = 0;
+    } else {
+      sw = img.naturalWidth;
+      sh = sw / br;
+      sx = 0;
+      sy = (img.naturalHeight - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  document.getElementById("makeBrandImgBtn").addEventListener("click", async () => {
+    const job = currentJob();
+    if (!job) return;
+    const bRec = await dbGet("photos", photoKey(job.id, "before", state.compareSlot));
+    const aRec = await dbGet("photos", photoKey(job.id, "after", state.compareSlot));
+    const out = document.getElementById("brandImgOut");
+    if (!bRec || !aRec) {
+      out.innerHTML = `<div style="margin-top:10px;font-size:13px;color:var(--red);">이 위치의 세차 전·후 사진이 모두 있어야 브랜드 이미지를 만들 수 있어요.</div>`;
+      return;
+    }
+    const slotObj = SLOTS.find(s => s.id === state.compareSlot);
+    const [bImg, aImg] = await Promise.all([loadImg(bRec.dataUrl), loadImg(aRec.dataUrl)]);
+
+    const W = 1600, H = 1040;
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // Luxury matte black frame
+    ctx.fillStyle = "#0C0D0F";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle gold hairline top & bottom
+    ctx.fillStyle = "#D4AF63";
+    ctx.fillRect(60, 148, W - 120, 2);
+    ctx.fillRect(60, H - 128, W - 120, 2);
+
+    // Header
+    ctx.fillStyle = "#D4AF63";
+    ctx.font = "700 22px Pretendard, sans-serif";
+    ctx.fillText("CHADAM DETAILING", 60, 68);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 42px Pretendard, sans-serif";
+    ctx.fillText("차담 출장세차", 60, 120);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 32px Pretendard, sans-serif";
+    ctx.fillText(`${job.model} · ${slotObj ? slotObj.label : ""}`, W - 60, 108);
+    ctx.fillStyle = "#A5AAB4";
+    ctx.font = "500 22px Pretendard, sans-serif";
+    const dateLine = `${job.date}${job.time ? " " + job.time : ""}`;
+    ctx.fillText(dateLine, W - 60, 134);
+    ctx.textAlign = "left";
+
+    // Side-by-side photos (NO artificial filter/gloss!)
+    const padX = 60, topY = 178, gap = 24;
+    const photoW = (W - padX * 2 - gap) / 2;
+    const photoH = 684;
+
+    drawCover(ctx, bImg, padX, topY, photoW, photoH);
+    drawCover(ctx, aImg, padX + photoW + gap, topY, photoW, photoH);
+
+    // BEFORE / AFTER crisp corner pills
+    ctx.fillStyle = "rgba(12,13,15,0.82)";
+    ctx.fillRect(padX + 22, topY + 22, 146, 46);
+    ctx.fillRect(padX + photoW + gap + 22, topY + 22, 132, 46);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 24px Pretendard, sans-serif";
+    ctx.fillText("BEFORE", padX + 46, topY + 53);
+
+    ctx.fillStyle = "#D4AF63";
+    ctx.fillText("AFTER", padX + photoW + gap + 46, topY + 53);
+
+    // Footer tagline
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "700 32px Pretendard, sans-serif";
+    ctx.fillText("차에 마음을 담다", W / 2, H - 62);
+    ctx.fillStyle = "#A5AAB4";
+    ctx.font = "500 20px Pretendard, sans-serif";
+    ctx.fillText("차담 출장세차 · BEFORE & AFTER", W / 2, H - 28);
+
+    const dataUrl = canvas.toDataURL("image/png");
+    const fileName = `chadam_${job.date}_${slotObj ? slotObj.id : "compare"}.png`;
+    out.innerHTML = `
+      <img class="generated-preview" src="${dataUrl}" alt="차담 브랜드 전후 비교 이미지">
+      <div class="action-pair">
+        <a class="btn sm white" href="${dataUrl}" download="${fileName}">PNG 저장 · 공유</a>
+        <button type="button" class="btn sm" id="closeBrandOut">닫기</button>
+      </div>
+    `;
+    document.getElementById("closeBrandOut").addEventListener("click", () => {
+      out.innerHTML = "";
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // Live Camera (getUserMedia) — rear default, front/rear flip, before-photo overlay
+  // ---------------------------------------------------------------------------
+  const cam = {
+    open: false,
+    slotId: null,
+    facing: "environment",
+    stream: null,
+    req: 0,
+    busy: false,
+    hasOverlay: false,
+    toastTimer: null
+  };
+
+  const camModal = document.getElementById("camModal");
+  const camVideo = document.getElementById("camVideo");
+  const camOverlayImg = document.getElementById("camOverlayImg");
+  const camOverlayRow = document.getElementById("camOverlayRow");
+  const camOpacityRange = document.getElementById("camOpacityRange");
+  const camOpacityVal = document.getElementById("camOpacityVal");
+  const camGuideFrame = document.getElementById("camGuideFrame");
+  const camShutterBtn = document.getElementById("camShutterBtn");
+  const camToastEl = document.getElementById("camToast");
+  const camHintEl = document.getElementById("camHint");
+  const camErrorTitle = document.getElementById("camErrorTitle");
+  const camErrorDesc = document.getElementById("camErrorDesc");
+  const camCountBadge = document.getElementById("camCountBadge");
+
+  function camToast(text) {
+    camToastEl.textContent = text;
+    camToastEl.classList.add("show");
+    clearTimeout(cam.toastTimer);
+    cam.toastTimer = setTimeout(() => camToastEl.classList.remove("show"), 2400);
+  }
+
+  function getOverlayPct(slotId) {
+    return state.overlays[slotId] !== undefined ? state.overlays[slotId] : 45;
+  }
+
+  function stopCameraStream() {
+    cam.req++;
+    if (cam.stream) {
+      cam.stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      cam.stream = null;
+    }
+    try { camVideo.srcObject = null; } catch (_) {}
+  }
+
+  function cameraSupported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  }
+
+  function showCamError(title, desc) {
+    camErrorTitle.textContent = title;
+    camErrorDesc.textContent = desc;
+    camModal.classList.add("error");
+    camShutterBtn.disabled = true;
+  }
+
+  function handleCameraError(err) {
+    const name = (err && err.name) || "";
+    if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+      showCamError(
+        "카메라 권한이 꺼져 있어요",
+        "Chrome 주소창 왼쪽의 ⓘ 또는 자물쇠 아이콘 → 권한 → 카메라 → 허용을 누른 뒤 ‘다시 시도’를 눌러 주세요.\n\nChrome 설정 → 사이트 설정 → 카메라에서도 허용할 수 있어요."
+      );
+    } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+      showCamError(
+        "카메라를 찾을 수 없어요",
+        "이 기기에 쓸 수 있는 카메라가 없어요. 아래 ‘갤러리에서 선택’으로 사진을 불러와 주세요."
+      );
+    } else if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") {
+      showCamError(
+        "카메라를 지금 쓸 수 없어요",
+        "다른 앱(카메라·화상통화 등)이 카메라를 쓰고 있을 수 있어요. 다른 앱을 닫고 ‘다시 시도’를 눌러 주세요."
+      );
+    } else {
+      showCamError(
+        "카메라를 열지 못했어요",
+        "잠시 후 ‘다시 시도’를 눌러 주세요. 계속 안 되면 갤러리에서 사진을 선택해 주세요.\n(" + (name || "알 수 없는 오류") + ")"
+      );
+    }
+    return false;
+  }
+
+  function waitForVideoSize(timeoutMs) {
+    return new Promise(resolve => {
+      const start = Date.now();
+      const tick = () => {
+        if (camVideo.videoWidth > 0 && camVideo.videoHeight > 0) return resolve(true);
+        if (Date.now() - start > timeoutMs) return resolve(false);
+        setTimeout(tick, 60);
+      };
+      tick();
+    });
+  }
+
+  async function requestStream(facing) {
+    // Ask for the rear (or front) camera at high resolution first; relax only on constraint errors.
+    const tries = [
+      { audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1920 }, height: { ideal: 1080 } } },
+      { audio: false, video: { facingMode: { ideal: facing } } },
+      { audio: false, video: true }
+    ];
+    let lastErr = null;
+    for (let i = 0; i < tries.length; i++) {
+      try {
+        return await navigator.mediaDevices.getUserMedia(tries[i]);
+      } catch (err) {
+        lastErr = err;
+        const name = (err && err.name) || "";
+        if (name !== "OverconstrainedError" && name !== "ConstraintNotSatisfiedError" && name !== "TypeError") {
+          throw err;
+        }
+      }
+    }
+    throw lastErr;
+  }
+
+  async function startStream() {
+    if (!cam.open) return false;
+    if (!cameraSupported()) {
+      showCamError(
+        "이 브라우저에서는 카메라를 열 수 없어요",
+        "Chrome 최신 버전에서 이 주소를 열어 주세요. 카카오톡·인스타그램 같은 앱 안의 브라우저에서는 카메라가 막힐 수 있어요.\n아래 ‘갤러리에서 선택’으로 사진을 불러올 수 있어요."
+      );
+      return false;
+    }
+    const reqId = ++cam.req;
+    camModal.classList.remove("error");
+    camShutterBtn.disabled = true;
+    camHintEl.textContent = "카메라를 준비하고 있어요…";
+    if (cam.stream) {
+      cam.stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      cam.stream = null;
+    }
+    let stream = null;
+    try {
+      stream = await requestStream(cam.facing);
+    } catch (err) {
+      if (reqId !== cam.req) return false;
+      return handleCameraError(err);
+    }
+    if (reqId !== cam.req || !cam.open) {
+      stream.getTracks().forEach(t => { try { t.stop(); } catch (_) {} });
+      return false;
+    }
+    cam.stream = stream;
+    try {
+      camVideo.srcObject = stream;
+      await camVideo.play();
+    } catch (_) {}
+    await waitForVideoSize(2000);
+    if (reqId !== cam.req || !cam.open) return false;
+    const track = stream.getVideoTracks()[0];
+    const settings = track && track.getSettings ? track.getSettings() : {};
+    if (settings.facingMode) cam.facing = settings.facingMode;
+    camShutterBtn.disabled = false;
+    updateCamHint();
+    return true;
+  }
+
+  function updateCamHint() {
+    if (!cam.stream) { camHintEl.textContent = "카메라를 준비하고 있어요…"; return; }
+    if (state.phase === "after") {
+      camHintEl.textContent = cam.hasOverlay
+        ? "세차 전 사진을 겹쳐 같은 구도로 맞춘 뒤 촬영하세요"
+        : "세차 전 사진이 없어 겹침 없이 촬영해요";
+    } else {
+      camHintEl.textContent = "세차 전 구도를 맞춰 촬영하세요";
+    }
+  }
+
+  async function applyCameraSlot() {
+    const job = currentJob();
+    const slot = SLOTS.find(s => s.id === cam.slotId);
+    if (!job || !slot) return;
+    const idx = SLOTS.indexOf(slot) + 1;
+    document.getElementById("camTitle").textContent = `${idx}. ${slot.label}`;
+    document.getElementById("camPhaseBadge").textContent = state.phase === "before" ? "BEFORE · 세차 전" : "AFTER · 세차 후";
+    const doneMap = state.phase === "before" ? (job.beforeDone || {}) : (job.afterDone || {});
+    camCountBadge.textContent = `${Object.keys(doneMap).length}/${SLOTS.length}`;
+
+    let beforeRec = null;
+    if (state.phase === "after") {
+      beforeRec = await dbGet("photos", photoKey(job.id, "before", cam.slotId));
+    }
+    if (cam.slotId !== slot.id) return; // slot changed while awaiting
+    cam.hasOverlay = !!beforeRec;
+    if (beforeRec) {
+      const pct = getOverlayPct(cam.slotId);
+      camOverlayImg.src = beforeRec.dataUrl;
+      camOverlayImg.style.opacity = String(pct / 100);
+      camOverlayImg.classList.add("show");
+      camOpacityRange.value = String(pct);
+      camOpacityVal.textContent = `${pct}%`;
+      camOverlayRow.classList.add("show");
+      camGuideFrame.classList.remove("show");
+    } else {
+      camOverlayImg.classList.remove("show");
+      camOverlayImg.removeAttribute("src");
+      camOverlayRow.classList.remove("show");
+      camGuideFrame.classList.toggle("show", state.phase === "before");
+    }
+    updateCamHint();
+  }
+
+  async function openCamera(slotId) {
+    const job = currentJob();
+    if (!job) return;
+    cam.open = true;
+    cam.busy = false;
+    cam.slotId = slotId;
+    cam.facing = "environment"; // rear camera by default every time
+    camModal.classList.add("open");
+    camModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("cam-open");
+    camToastEl.classList.remove("show");
+    await applyCameraSlot();
+    await startStream();
+  }
+
+  function closeCamera(refresh) {
+    cam.open = false;
+    stopCameraStream();
+    camModal.classList.remove("open", "error");
+    camModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("cam-open");
+    camToastEl.classList.remove("show");
+    camOverlayImg.classList.remove("show");
+    camOverlayImg.removeAttribute("src");
+    camGuideFrame.classList.remove("show");
+    camOverlayRow.classList.remove("show");
+    cam.hasOverlay = false;
+    camShutterBtn.disabled = true;
+    clearTimeout(cam.toastTimer);
+    if (refresh && document.getElementById("screen-work").classList.contains("active")) {
+      renderWork();
+    }
+  }
+
+  function captureVideoFrame() {
+    const vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+    if (!vw || !vh) return null;
+    const maxEdge = 2400;
+    let w = vw, h = vh;
+    if (Math.max(w, h) > maxEdge) {
+      const sc = maxEdge / Math.max(w, h);
+      w = Math.round(w * sc);
+      h = Math.round(h * sc);
+    }
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(camVideo, 0, 0, w, h);
+    return c.toDataURL("image/jpeg", 0.92);
+  }
+
+  camOpacityRange.addEventListener("input", () => {
+    const pct = Math.max(0, Math.min(100, Number(camOpacityRange.value) || 0));
+    camOpacityVal.textContent = `${pct}%`;
+    camOverlayImg.style.opacity = String(pct / 100);
+    if (cam.slotId) state.overlays[cam.slotId] = pct;
+  });
+
+  camShutterBtn.addEventListener("click", async () => {
+    if (cam.busy || !cam.open || !cam.stream) return;
+    const job = currentJob();
+    const slotId = cam.slotId;
+    if (!job || !slotId) return;
+    cam.busy = true;
+    camShutterBtn.disabled = true;
+    try {
+      const dataUrl = captureVideoFrame();
+      if (!dataUrl) throw new Error("no_frame");
+      const flash = document.getElementById("camFlash");
+      flash.classList.remove("go");
+      void flash.offsetWidth;
+      flash.classList.add("go");
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} }
+
+      const cap = Object.assign(formatDateParts(new Date()), { source: "camera" });
+      const saved = await savePhotoRecord(slotId, state.phase, dataUrl, cap);
+      if (!saved) throw new Error("save_failed");
+      await renderWork();
+
+      const doneMap = state.phase === "before" ? (job.beforeDone || {}) : (job.afterDone || {});
+      camCountBadge.textContent = `${Object.keys(doneMap).length}/${SLOTS.length}`;
+
+      const nextId = nextUnfilledSlot(job, state.phase, slotId);
+      if (nextId) {
+        cam.slotId = nextId;
+        await applyCameraSlot();
+        const ns = SLOTS.find(s => s.id === nextId);
+        camToast(`저장 완료 · 다음 ${SLOTS.indexOf(ns) + 1}. ${ns.label}`);
+      } else {
+        const allDone = SLOTS.every(s => doneMap[s.id]);
+        closeCamera(false);
+        showToast(allDone ? "7곳 모두 촬영 완료! 이제 전후 비교로 넘어가세요" : "저장 완료");
+      }
+    } catch (err) {
+      camToast("저장하지 못했어요. 다시 촬영해 주세요");
+    } finally {
+      cam.busy = false;
+      if (cam.open && cam.stream) camShutterBtn.disabled = false;
+    }
+  });
+
+  document.getElementById("camFlipBtn").addEventListener("click", async () => {
+    if (!cam.open) return;
+    cam.facing = cam.facing === "user" ? "environment" : "user";
+    const ok = await startStream();
+    if (!ok && cam.open) {
+      cam.facing = cam.facing === "user" ? "environment" : "user";
+      const reverted = await startStream();
+      if (reverted) camToast("이 기기에서는 카메라를 전환할 수 없어요");
+    }
+  });
+
+  document.getElementById("camRetryBtn").addEventListener("click", () => { startStream(); });
+  document.getElementById("camCloseBtn").addEventListener("click", () => closeCamera(true));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && cam.open) closeCamera(true); });
+  window.addEventListener("pagehide", () => { if (cam.open) stopCameraStream(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (cam.open) stopCameraStream();
+    } else if (cam.open && !cam.stream && !camModal.classList.contains("error")) {
+      startStream();
+    }
+  });
+
+  function openCamGallery() {
+    closeCamera(true);
+    document.getElementById("camUploadInput").click();
+  }
+  document.getElementById("camGalleryBtn").addEventListener("click", openCamGallery);
+  document.getElementById("camErrorGalleryBtn").addEventListener("click", openCamGallery);
+
+  document.getElementById("camUploadInput").addEventListener("change", async e => {
+    const inp = e.currentTarget;
+    const file = inp.files && inp.files[0];
+    const slotId = cam.slotId;
+    const phase = state.phase;
+    const job = currentJob();
+    inp.value = "";
+    if (!file || !job || !slotId) return;
+    try {
+      const [dataUrl, cap] = await Promise.all([readImageAsDataUrl(file), extractCaptureTime(file)]);
+      const ok = await savePhotoRecord(slotId, phase, dataUrl, cap);
+      if (!ok) throw new Error("save_failed");
+      await renderWork();
+      showToast("갤러리 사진을 저장했어요");
+    } catch (err) {
+      askConfirm("사진 저장 실패", "사진을 읽거나 저장하지 못했어요. 다시 시도해 주세요.", async () => {}, { okLabel: "확인", hideCancel: true });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // PWA install prompt (shows only when Chrome offers installation)
+  // ---------------------------------------------------------------------------
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    installPrompt = e;
+    document.getElementById("installBtn").style.display = "";
+  });
+  document.getElementById("installBtn").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch (_) {}
+    installPrompt = null;
+    document.getElementById("installBtn").style.display = "none";
+  });
+  window.addEventListener("appinstalled", () => {
+    document.getElementById("installBtn").style.display = "none";
+  });
+
+  // Init
+  refreshJobs();
+})();
+</script>
+</body>
+</html>
